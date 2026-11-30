@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\Concerns\BuscaEventos;
 use App\Mail\AnalisisRealizado;
+use App\Mail\EventoEnviadoHospitalarte;
 use App\Models\Archivo;
 use App\Models\Area;
 use App\Models\Categoria;
@@ -15,6 +16,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class FarmacovigilanciaController extends Controller
@@ -50,6 +52,7 @@ class FarmacovigilanciaController extends Controller
         return EventoAdverso::with(['categoria', 'area', 'reportante', 'paciente', 'medicamentos', 'farmacovigilancia'])
             ->whereHas('categoria', fn($q) => $q->where('nombre', self::CATEGORIA))
             ->where('estado', 'en_proceso')
+            ->where('enviado_hospitalarte', false)   // los enviados a Hospitalarte salen de esta bandeja
             ->orderBy('created_at', 'desc');
     }
 
@@ -70,8 +73,14 @@ class FarmacovigilanciaController extends Controller
     public function guardarAnalisis(Request $request, EventoAdverso $evento)
     {
         abort_if($evento->categoria?->nombre !== self::CATEGORIA, 403, 'Solo eventos de la categoría Farmacovigilancia.');
+        // Un evento enviado a Hospitalarte solo lo analiza Hospitalarte (o un administrador)
+        abort_if(
+            $evento->enviado_hospitalarte && !Auth::user()->hasAnyRole(['administrador', 'hospitalarte']),
+            403,
+            'Este evento fue enviado a Hospitalarte.'
+        );
 
-        $datos = $request->validate([
+        $datos =$request->validate([
             'categorizacion'         => 'required|array|min:1',
             'categorizacion.*'       => ['string', Rule::in(self::CATEGORIZACIONES)],
             'alergias'               => 'required|array|min:1',
@@ -135,6 +144,50 @@ class FarmacovigilanciaController extends Controller
         }
 
         return redirect()->back()->with('success', 'Análisis de farmacovigilancia guardado correctamente.');
+    }
+
+    // ── Enviar el evento al servicio farmacéutico de Hospitalarte (usuarios externos con rol hospitalarte) ──
+    public function enviarHospitalarte(Request $request, EventoAdverso $evento)
+    {
+        abort_if($evento->categoria?->nombre !== self::CATEGORIA, 403, 'Solo eventos de la categoría Farmacovigilancia.');
+        $request->validate(['observacion' => 'nullable|string|max:1000']);
+
+        if ($evento->estado !== 'en_proceso' || $evento->enviado_hospitalarte) {
+            throw ValidationException::withMessages([
+                'observacion' => 'Solo se pueden enviar eventos en proceso que no hayan sido enviados.',
+            ]);
+        }
+
+        // Correos tomados de los usuarios con rol hospitalarte (si cambia el personal, basta editar el usuario)
+        $correos = User::role('hospitalarte')->pluck('email')->filter()->unique()->values()->all();
+        if (empty($correos)) {
+            throw ValidationException::withMessages([
+                'observacion' => 'No hay ningún usuario con rol Hospitalarte registrado. Pide a un administrador que lo cree.',
+            ]);
+        }
+
+        $evento->update([
+            'enviado_hospitalarte'     => true,
+            'fecha_envio_hospitalarte' => now(),
+        ]);
+
+        Revision::create([
+            'fk_evento'   => $evento->id_eventoAdverso,
+            'fk_usuario'  => Auth::id(),
+            'tipo'        => 'Envío a Hospitalarte',
+            'observacion' => 'Se envió el evento N° ' . $evento->id_eventoAdverso . ' a Hospitalarte' .
+                ($request->observacion ? '. Observación: ' . $request->observacion : '') .
+                '. Fecha: ' . now()->format('Y-m-d') . ' a las ' . now()->format('H:i'),
+        ]);
+
+        try {
+            $evento->load(['categoria', 'area', 'reportante', 'paciente', 'medicamentos']);
+            Mail::to($correos)->send(new EventoEnviadoHospitalarte($evento, $request->observacion));
+        } catch (\Throwable $e) {
+            report($e);
+        }
+
+        return redirect()->back()->with('success', 'Evento enviado a Hospitalarte correctamente.');
     }
 
     // ── Exportar a Excel (el navegador genera el .xlsx) ──

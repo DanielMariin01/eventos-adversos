@@ -3,7 +3,7 @@ import Dropdown from '@/Components/Dropdown';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
-import { LayoutDashboard, Users, FileText, Menu, X, LogOut, ClipboardCheck, MapPin, ClipboardList, XCircle, Cpu, Pill, Tags, History, Package } from 'lucide-react';
+import { LayoutDashboard, Users, FileText, Menu, X, LogOut, ClipboardCheck, MapPin, ClipboardList, XCircle, Cpu, Pill, Tags, History, Package, Building2 } from 'lucide-react';
 import ChatBot from '@/Components/ChatBot';
 
 export default function AuthenticatedLayout({ header, children }) {
@@ -61,6 +61,12 @@ export default function AuthenticatedLayout({ header, children }) {
             roles: ['administrador', 'farmacovigilancia'],
         },
         {
+            title: 'Hospitalarte',
+            url: route('hospitalarte.index'),
+            icon: Building2,
+            roles: ['administrador', 'hospitalarte'],
+        },
+        {
             title: 'Implantables',
             url: route('implantables.index'),
             icon: Package,
@@ -98,8 +104,8 @@ export default function AuthenticatedLayout({ header, children }) {
             )}
 
             {/* Sidebar */}
-            <div className={`fixed inset-y-0 left-0 z-40 w-64 bg-ink text-white transform transition-transform duration-300 ease-in-out ${sidebarAbierto ? 'translate-x-0' : '-translate-x-full'}`}>
-                <div className="relative flex items-center justify-center p-4 border-b border-gray-700">
+            <div className={`fixed inset-y-0 left-0 z-40 w-64 bg-ink text-white flex flex-col transform transition-transform duration-300 ease-in-out ${sidebarAbierto ? 'translate-x-0' : '-translate-x-full'}`}>
+                <div className="relative flex items-center justify-center p-4 border-b border-gray-700 flex-shrink-0">
                     <Link href={route('dashboard')}>
                         <ApplicationLogo className="h-14 w-auto" />
                     </Link>
@@ -108,7 +114,7 @@ export default function AuthenticatedLayout({ header, children }) {
                     </button>
                 </div>
 
-                <nav className="p-4 space-y-1">
+                <nav className="p-4 space-y-1 flex-1 min-h-0 overflow-y-auto scroll-teal">
                     {menus
                         .filter(item => item.roles.some(r => roles.includes(r)))
                         .map(item => (
@@ -124,7 +130,7 @@ export default function AuthenticatedLayout({ header, children }) {
                         ))}
                 </nav>
 
-                <div className="absolute bottom-0 left-0 right-0 p-4 border-t border-gray-700">
+                <div className="flex-shrink-0 p-4 border-t border-gray-700">
                     <div className="text-xs text-gray-400 mb-3">{user.name}</div>
                     <Link
                         href={route('logout')}

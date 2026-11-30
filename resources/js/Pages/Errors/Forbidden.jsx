@@ -10,6 +10,7 @@ const ETIQUETA_ROL = {
     reportante: 'Reportante',
     tecnovigilancia: 'Tecnovigilancia',
     farmacovigilancia: 'Farmacovigilancia',
+    hospitalarte: 'Hospitalarte',
     gestor_usuarios: 'Gestor de usuarios',
 };
 

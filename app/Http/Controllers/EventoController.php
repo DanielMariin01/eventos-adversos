@@ -36,6 +36,7 @@ class EventoController extends Controller
         'tecnovigilancia'   => ['Tecnovigilancia'],
         'implantables'      => ['Implantables'],
         'farmacovigilancia' => ['Farmacovigilancia'],
+        'hospitalarte'      => ['Farmacovigilancia'],
     ];
 
     private function categoriasPermitidas(): ?array
@@ -89,7 +90,7 @@ class EventoController extends Controller
         $user = Auth::user();
 
         abort_if(
-            $user->hasAnyRole(['tecnovigilancia', 'farmacovigilancia'])
+            $user->hasAnyRole(['tecnovigilancia', 'farmacovigilancia', 'hospitalarte'])
                 && !$user->hasAnyRole(['administrador', 'calidad', 'jefe']),
             403
         );

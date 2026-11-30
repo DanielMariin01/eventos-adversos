@@ -4,7 +4,7 @@ import { Head, router } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Tabla from '@/Components/Tabla';
 import Swal from 'sweetalert2';
-import { Search, ClipboardList, XCircle, RefreshCw, Lock, Filter, MapPin } from 'lucide-react';
+import { Search, ClipboardList, XCircle, RefreshCw, Lock, Filter, MapPin, Send } from 'lucide-react';
 import ModalAnalisisFarmacovigilancia from '@/Components/Eventos/ModalAnalisisFarmacovigilancia';
 import ModalCambiarTipo from '@/Components/Eventos/ModalCambiarTipo';
 import ModalCambiarArea from '@/Components/Eventos/ModalCambiarArea';
@@ -86,6 +86,36 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                         setEventoSeleccionado(null);
                         Swal.fire({ icon: 'success', title: 'Evento cerrado correctamente.' });
                     },
+                    onFinish: () => setCargando(false),
+                });
+            }
+        });
+    };
+
+    // ── Enviar a Hospitalarte (el evento sale de esta bandeja) ──
+    const enviarHospitalarte = () => {
+        Swal.fire({
+            title: '¿Enviar a Hospitalarte?',
+            text: `El evento #${eventoSeleccionado.id_eventoAdverso} pasará a la bandeja de Hospitalarte y saldrá de esta lista.`,
+            icon: 'question',
+            input: 'textarea',
+            inputLabel: 'Observación (opcional)',
+            showCancelButton: true,
+            confirmButtonColor: COLORS.primary,
+            cancelButtonColor: '#6b7280',
+            confirmButtonText: 'Sí, enviar',
+            cancelButtonText: 'Cancelar',
+        }).then(result => {
+            if (result.isConfirmed) {
+                setCargando(true);
+                router.post(route('farmacovigilancia.enviar', eventoSeleccionado.id_eventoAdverso), {
+                    observacion: result.value || null,
+                }, {
+                    onSuccess: () => {
+                        setEventoSeleccionado(null);
+                        Swal.fire({ icon: 'success', title: 'Evento enviado a Hospitalarte.' });
+                    },
+                    onError: (errores) => Swal.fire({ icon: 'error', title: 'No se pudo enviar', text: Object.values(errores)[0] }),
                     onFinish: () => setCargando(false),
                 });
             }
@@ -269,6 +299,10 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                     <button onClick={conSeleccion(() => setModalTipo(true))} disabled={!eventoSeleccionado}
                         title="Cambiar tipo de evento" className={`${claseBoton} bg-secondary-600 hover:bg-secondary-700`}>
                         <RefreshCw className="w-4 h-4" />
+                    </button>
+                    <button onClick={conSeleccion(enviarHospitalarte)} disabled={!eventoSeleccionado}
+                        title="Enviar a Hospitalarte" className={`${claseBoton} bg-accent-500 hover:bg-accent-600`}>
+                        <Send className="w-4 h-4" />
                     </button>
                     <button onClick={conSeleccion(() => setModalCancelar(true))} disabled={!eventoSeleccionado}
                         title="Cancelar evento" className={`${claseBoton} bg-red-500 hover:bg-red-600`}>
