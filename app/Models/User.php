@@ -39,6 +39,10 @@ class User extends Authenticatable
             return 'farmacovigilancia.index';
         }
 
+        if ($this->hasRole('hospitalarte')) {
+            return 'hospitalarte.index';
+        }
+
         if ($this->hasRole('implantables')) {
             return 'implantables.index';
         }

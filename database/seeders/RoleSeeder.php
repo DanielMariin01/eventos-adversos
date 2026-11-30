@@ -17,6 +17,7 @@ class RoleSeeder extends Seeder
         Role::firstOrCreate(['name' => 'farmacovigilancia', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'gestor_usuarios', 'guard_name' => 'web']);
         Role::firstOrCreate(['name' => 'implantables', 'guard_name' => 'web']);
+        Role::firstOrCreate(['name' => 'hospitalarte', 'guard_name' => 'web']);
 
         $this->command->info('✅ Roles creados: reportante, calidad, jefe, tecnovigilancia, farmacovigilancia, gestor_usuarios, implantables');
     }

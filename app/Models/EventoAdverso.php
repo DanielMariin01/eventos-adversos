@@ -33,6 +33,8 @@ class EventoAdverso extends Model
         'fk_usuario',
         'fk_usuario_calidad',
         'fecha_analisis',
+        'enviado_hospitalarte',
+        'fecha_envio_hospitalarte',
         'fecha_cierre',
         'observacion_tipo',
         'observacion_cancelacion',
@@ -44,6 +46,8 @@ class EventoAdverso extends Model
         'acciones_inseguras'     => 'array',
         'fecha_evento'           => 'datetime',
         'fecha_analisis'         => 'datetime',
+        'enviado_hospitalarte'   => 'boolean',
+        'fecha_envio_hospitalarte' => 'datetime',
         'fecha_cierre'           => 'datetime',
     ];
 

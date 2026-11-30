@@ -69,7 +69,7 @@ function SelectorMultiple({ opciones, valores, onToggle, placeholder }) {
     );
 }
 
-export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onClose }) {
+export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onClose, rutaAnalisis = 'farmacovigilancia.analisis' }) {
     const [cargando, setCargando] = useState(false);
     const farma = evento.farmacovigilancia ?? {};
 
@@ -139,7 +139,7 @@ export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onC
         }
 
         setCargando(true);
-        post(route('farmacovigilancia.analisis', evento.id_eventoAdverso), {
+        post(route(rutaAnalisis, evento.id_eventoAdverso), {
             forceFormData: true,
             preserveScroll: true,
             onSuccess: () => {

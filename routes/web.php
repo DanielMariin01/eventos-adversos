@@ -99,6 +99,15 @@ Route::middleware(['auth', 'role:administrador|farmacovigilancia'])->group(funct
     Route::get('/farmacovigilancia', [FarmacovigilanciaController::class, 'index'])->name('farmacovigilancia.index');
     Route::get('/farmacovigilancia/exportar', [FarmacovigilanciaController::class, 'exportar'])->name('farmacovigilancia.exportar');
     Route::post('/farmacovigilancia/{evento}/analisis', [FarmacovigilanciaController::class, 'guardarAnalisis'])->name('farmacovigilancia.analisis');
+    Route::post('/farmacovigilancia/{evento}/enviar-hospitalarte', [FarmacovigilanciaController::class, 'enviarHospitalarte'])->name('farmacovigilancia.enviar');
+});
+
+// ── Rutas de Hospitalarte (usuarios externos: analizan o redirigen a Tecnovigilancia) ──
+Route::middleware(['auth', 'role:administrador|hospitalarte'])->group(function () {
+    Route::get('/hospitalarte', [HospitalarteController::class, 'index'])->name('hospitalarte.index');
+    Route::get('/hospitalarte/exportar', [HospitalarteController::class, 'exportar'])->name('hospitalarte.exportar');
+    Route::post('/hospitalarte/{evento}/analisis', [HospitalarteController::class, 'guardarAnalisis'])->name('hospitalarte.analisis');
+    Route::patch('/hospitalarte/{evento}/tecnovigilancia', [HospitalarteController::class, 'redirigirTecnovigilancia'])->name('hospitalarte.tecnovigilancia');
 });
 
 // ── Rutas de implantables (sin análisis: solo ver datos, cambiar tipo y área) ──
