@@ -391,15 +391,15 @@ export default function Index({ eventos, jefes, areas = [], categorias, filtros 
                 <div className="mb-4 grid grid-cols-1 md:grid-cols-4 gap-3">
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <input type="text" value={busquedaEvento} onChange={e => setBusquedaEvento(e.target.value)} placeholder="Buscar evento..." className="flex-1 px-4 py-3 text-sm focus:outline-none" />
-                        <div className="bg-secondary-500 px-3 py-2.5"><Search className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center"><Search className="w-4 h-4 text-white" /></div>
                     </div>
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <input type="text" value={busquedaReportante} onChange={e => setBusquedaReportante(e.target.value)} placeholder="Buscar reportante..." className="flex-1 px-4 py-3 text-sm focus:outline-none" />
-                        <div className="bg-secondary-500 px-3 py-2.5"><Search className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center"><Search className="w-4 h-4 text-white" /></div>
                     </div>
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <input type="text" value={busquedaPaciente} onChange={e => setBusquedaPaciente(e.target.value)} placeholder="Buscar paciente..." className="flex-1 px-4 py-3 text-sm focus:outline-none" />
-                        <div className="bg-secondary-500 px-3 py-2.5"><Search className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center"><Search className="w-4 h-4 text-white" /></div>
                     </div>
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <select
@@ -413,7 +413,7 @@ export default function Index({ eventos, jefes, areas = [], categorias, filtros 
                             <option value="radicado">Radicado</option>
                             <option value="cerrado">Cerrado</option>
                         </select>
-                        <div className="bg-secondary-500 px-3 py-2.5 flex-shrink-0">
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center flex-shrink-0">
                             <Filter className="w-4 h-4 text-white" />
                         </div>
                     </div>

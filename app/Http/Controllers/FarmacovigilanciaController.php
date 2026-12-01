@@ -85,7 +85,6 @@ class FarmacovigilanciaController extends Controller
             'categorizacion.*'       => ['string', Rule::in(self::CATEGORIZACIONES)],
             'alergias'               => 'required|array|min:1',
             'alergias.*'             => ['string', Rule::in(self::ALERGIAS)],
-            'descripcion_analisis'   => 'required|string',
             'factores_contributivos' => 'required|string',
             'fk_jefe'                => 'required|exists:users,id',
             'archivos.*'             => 'nullable|file|mimes:pdf,jpg,jpeg,png|max:10240',
@@ -101,7 +100,6 @@ class FarmacovigilanciaController extends Controller
         );
 
         $evento->update([
-            'descripcion_analisis' => $datos['descripcion_analisis'],
             'fk_jefe'              => $datos['fk_jefe'],
             // Al editar un análisis ya avanzado no se retrocede el estado
             'estado'               => $evento->estado === 'en_proceso' ? 'analizado' : $evento->estado,

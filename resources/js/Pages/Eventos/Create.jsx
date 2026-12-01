@@ -243,7 +243,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
     };
 
     return (
-        <AuthenticatedLayout header={<h2 className="text-xl font-semibold text-white uppercase">Reporte de Evento Adverso</h2>}>
+        <AuthenticatedLayout sinMenu header={<h2 className="text-xl font-semibold text-white uppercase">Reporte de Evento Adverso</h2>}>
             <Head title="Reportar Evento Adverso" />
             {/* Loading overlay */}
             {processing && (
@@ -303,7 +303,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
 
                         {/* Buscador */}
                         <div className="mb-6 flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500">
-                            <div className="bg-secondary-500 px-3 py-2.5 flex items-center justify-center border-r border-secondary-500">
+                            <div className="bg-secondary-500 px-3 self-stretch flex items-center justify-center border-r border-secondary-500">
                                 <Search className="w-5 h-5 text-white" />
                             </div>
                             <input

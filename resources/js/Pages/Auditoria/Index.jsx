@@ -113,21 +113,21 @@ export default function Index({ registros, filtros = {} }) {
                             placeholder="Buscar por usuario o descripción..."
                             className="flex-1 px-4 py-3 text-sm focus:outline-none"
                         />
-                        <div className="bg-secondary-500 px-3 py-2.5"><Search className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center"><Search className="w-4 h-4 text-white" /></div>
                     </div>
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <select value={entidad} onChange={e => setEntidad(e.target.value)} className="flex-1 px-4 py-3 text-sm focus:outline-none bg-white">
                             <option value="">Todos los módulos</option>
                             {Object.entries(ENTIDADES).map(([valor, label]) => <option key={valor} value={valor}>{label}</option>)}
                         </select>
-                        <div className="bg-secondary-500 px-3 py-2.5 flex-shrink-0"><Filter className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center flex-shrink-0"><Filter className="w-4 h-4 text-white" /></div>
                     </div>
                     <div className="flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500">
                         <select value={accion} onChange={e => setAccion(e.target.value)} className="flex-1 px-4 py-3 text-sm focus:outline-none bg-white">
                             <option value="">Todas las acciones</option>
                             {Object.entries(ACCIONES).map(([valor, label]) => <option key={valor} value={valor}>{label}</option>)}
                         </select>
-                        <div className="bg-secondary-500 px-3 py-2.5 flex-shrink-0"><Filter className="w-4 h-4 text-white" /></div>
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center flex-shrink-0"><Filter className="w-4 h-4 text-white" /></div>
                     </div>
                 </div>
 

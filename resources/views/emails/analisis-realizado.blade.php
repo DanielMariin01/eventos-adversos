@@ -158,8 +158,10 @@
                 </div>
             @endif
 
-            <p class="seccion">Descripción del análisis</p>
-            <p style="color: #374151; font-size: 14px; white-space: pre-line;">{{ $evento->descripcion_analisis }}</p>
+            @if ($evento->descripcion_analisis)
+                <p class="seccion">Descripción del análisis</p>
+                <p style="color: #374151; font-size: 14px; white-space: pre-line;">{{ $evento->descripcion_analisis }}</p>
+            @endif
 
             @if ($esTecno)
                 <p class="seccion">Análisis de tecnovigilancia</p>
