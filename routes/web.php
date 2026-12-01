@@ -11,6 +11,7 @@ use App\Http\Controllers\AreaController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\TecnovigilanciaController;
 use App\Http\Controllers\FarmacovigilanciaController;
+use App\Http\Controllers\HospitalarteController;
 use App\Http\Controllers\ImplantablesController;
 use App\Http\Controllers\CategoriaController;
 use App\Http\Controllers\AuditoriaController;
