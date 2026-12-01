@@ -6,10 +6,12 @@ import { useState } from 'react';
 import { LayoutDashboard, Users, FileText, Menu, X, LogOut, ClipboardCheck, MapPin, ClipboardList, XCircle, Cpu, Pill, Tags, History, Package, Building2 } from 'lucide-react';
 import ChatBot from '@/Components/ChatBot';
 
-export default function AuthenticatedLayout({ header, children }) {
+export default function AuthenticatedLayout({ header, children, sinMenu = false }) {
     const user = usePage().props.auth.user;
     const roles = usePage().props.auth.roles ?? [];
     const inicio = usePage().props.auth.inicio ?? '/';
+    const rutaActual = usePage().url.split('?')[0];
+    const esActivo = (url) => { try { return new URL(url).pathname === rutaActual; } catch { return false; } };
     const [sidebarAbierto, setSidebarAbierto] = useState(false);
 
     const menus = [
@@ -96,6 +98,7 @@ export default function AuthenticatedLayout({ header, children }) {
     return (
         <div className="min-h-screen bg-gray-50">
 
+            {!sinMenu && (<>
             {/* Overlay */}
             {sidebarAbierto && (
                 <div
@@ -105,15 +108,15 @@ export default function AuthenticatedLayout({ header, children }) {
             )}
 
             {/* Sidebar */}
-            <div className={`fixed inset-y-0 left-0 z-40 bg-ink text-white flex flex-col overflow-hidden transition-all duration-300 ease-in-out ${sidebarAbierto ? "w-64" : "w-16"}`}>
+            <div className={`fixed inset-y-0 left-0 z-40 bg-primary-800 text-white flex flex-col overflow-hidden shadow-xl transition-all duration-300 ease-in-out ${sidebarAbierto ? "w-64" : "w-16"}`}>
                 {/* Encabezado: logo y cierre solo con el menú abierto; cerrado queda el carril de iconos */}
-                <div className="relative flex items-center justify-center h-20 border-b border-gray-700 flex-shrink-0">
+                <div className="relative flex items-center justify-center h-20 border-b border-primary-700 flex-shrink-0">
                     {sidebarAbierto && (
                         <>
-                            <Link href={inicio}>
-                                <ApplicationLogo className="h-14 w-auto" />
+                            <Link href={inicio} className="bg-white rounded-lg px-2 py-1">
+                                <ApplicationLogo className="h-12 w-auto" />
                             </Link>
-                            <button onClick={() => setSidebarAbierto(false)} className="absolute right-4 text-gray-400 hover:text-white">
+                            <button onClick={() => setSidebarAbierto(false)} className="absolute right-4 text-primary-200 hover:text-white">
                                 <X className="w-5 h-5" />
                             </button>
                         </>
@@ -129,7 +132,7 @@ export default function AuthenticatedLayout({ header, children }) {
                                 href={item.url}
                                 title={item.title}
                                 onClick={() => setSidebarAbierto(false)}
-                                className={`flex items-center gap-3 py-2.5 rounded-lg text-gray-300 hover:bg-gray-800 hover:text-white transition ${sidebarAbierto ? 'px-3' : 'justify-center'}`}
+                                className={`flex items-center gap-3 py-2.5 rounded-lg text-white transition ${esActivo(item.url) ? "bg-secondary-600" : "hover:bg-primary-600"} ${sidebarAbierto ? 'px-3' : 'justify-center'}`}
                             >
                                 <item.icon className="w-5 h-5 flex-shrink-0" />
                                 {sidebarAbierto && <span className="text-sm font-medium whitespace-nowrap">{item.title}</span>}
@@ -137,14 +140,14 @@ export default function AuthenticatedLayout({ header, children }) {
                         ))}
                 </nav>
 
-                <div className={`flex-shrink-0 py-4 border-t border-gray-700 ${sidebarAbierto ? 'px-4' : 'px-2 flex justify-center'}`}>
-                    {sidebarAbierto && <div className="text-xs text-gray-400 mb-3">{user.name}</div>}
+                <div className={`flex-shrink-0 py-4 border-t border-primary-700 ${sidebarAbierto ? 'px-4' : 'px-2 flex justify-center'}`}>
+                    {sidebarAbierto && <div className="text-xs text-primary-200 mb-3">{user.name}</div>}
                     <Link
                         href={route('logout')}
                         method="post"
                         as="button"
                         title="Cerrar sesión"
-                        className="flex items-center gap-2 text-sm text-red-400 hover:text-red-300 transition"
+                        className="flex items-center gap-2 text-sm text-red-300 hover:text-red-200 transition"
                     >
                         <LogOut className="w-4 h-4" />
                         {sidebarAbierto && 'Cerrar sesión'}
@@ -152,20 +155,22 @@ export default function AuthenticatedLayout({ header, children }) {
                 </div>
             </div>
 
+            </>)}
+
             {/* Contenido (deja espacio al carril de iconos) */}
-            <div className="pl-16">
+            <div className={sinMenu ? "" : "pl-16"}>
 
             {/* Navbar */}
             <nav className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-20 items-center justify-between">
                         <div className="flex items-center gap-4">
-                            <button
+                            {!sinMenu && (<button
                                 onClick={() => setSidebarAbierto(true)}
                                 className="text-gray-500 hover:text-gray-700 transition"
                             >
                                 <Menu className="w-6 h-6" />
-                            </button>
+                            </button>)}
                             <Link href={inicio}>
                                 <ApplicationLogo className="h-14 w-auto" />
                             </Link>

@@ -21,7 +21,7 @@ function Buscador({ value, onChange, placeholder }) {
                 placeholder={placeholder}
                 className="flex-1 px-4 py-3 text-sm focus:outline-none"
             />
-            <div className="bg-secondary-500 px-3 py-2.5">
+            <div className="bg-secondary-500 px-3 self-stretch flex items-center">
                 <Search className="w-4 h-4 text-white" />
             </div>
         </div>

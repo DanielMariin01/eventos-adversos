@@ -76,7 +76,6 @@ export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onC
     const { data, setData, post, processing, errors } = useForm({
         categorizacion: farma.categorizacion ?? [],
         alergias: farma.alergias ?? [],
-        descripcion_analisis: evento.descripcion_analisis ?? '',
         factores_contributivos: farma.factores_contributivos ?? '',
         fk_jefe: evento.fk_jefe ?? evento.area?.fk_jefe ?? '',
         archivos: [],
@@ -125,7 +124,6 @@ export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onC
 
         if (data.categorizacion.length === 0) faltantes.push('Seleccione al menos una categorización');
         if (data.alergias.length === 0) faltantes.push('Seleccione al menos una opción de alergias');
-        if (!data.descripcion_analisis.trim()) faltantes.push('La descripción del análisis es obligatoria');
         if (!data.factores_contributivos.trim()) faltantes.push('Los factores contributivos son obligatorios');
         if (!data.fk_jefe) faltantes.push('Seleccione el jefe responsable de ejecución');
 
@@ -226,16 +224,6 @@ export default function ModalAnalisisFarmacovigilancia({ evento, jefes = [], onC
                             />
                         </Campo>
                     </div>
-
-                    <Campo label="Descripción" error={errors.descripcion_analisis}>
-                        <textarea
-                            value={data.descripcion_analisis}
-                            onChange={e => setData('descripcion_analisis', e.target.value)}
-                            placeholder="Ingrese la descripción del análisis..."
-                            rows={6}
-                            className={claseTexto}
-                        />
-                    </Campo>
 
                     <Campo label="Factores Contributivos" error={errors.factores_contributivos}>
                         <textarea

@@ -297,7 +297,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                             placeholder="Buscar evento..."
                             className="flex-1 px-4 py-3 text-sm focus:outline-none"
                         />
-                        <div className="bg-secondary-500 px-3 py-2.5">
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center">
                             <Search className="w-4 h-4 text-white" />
                         </div>
                     </div>
@@ -310,7 +310,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                             placeholder="Buscar reportante..."
                             className="flex-1 px-4 py-3 text-sm focus:outline-none"
                         />
-                        <div className="bg-secondary-500 px-3 py-2.5">
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center">
                             <Search className="w-4 h-4 text-white" />
                         </div>
                     </div>
@@ -323,7 +323,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                             placeholder="Buscar paciente..."
                             className="flex-1 px-4 py-3 text-sm focus:outline-none"
                         />
-                        <div className="bg-secondary-500 px-3 py-2.5">
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center">
                             <Search className="w-4 h-4 text-white" />
                         </div>
                     </div>
@@ -338,7 +338,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                             <option value="procesado">Procesado</option>
 
                         </select>
-                        <div className="bg-secondary-500 px-3 py-2.5 flex-shrink-0">
+                        <div className="bg-secondary-500 px-3 self-stretch flex items-center flex-shrink-0">
                             <Filter className="w-4 h-4 text-white" />
                         </div>
                     </div>
