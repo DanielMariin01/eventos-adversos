@@ -9,6 +9,7 @@ use App\Mail\AnalisisRealizado;
 use App\Models\Archivo;
 use App\Models\EventoAdverso;
 use App\Models\Revision;
+use App\Models\Tecnovigilancia;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
