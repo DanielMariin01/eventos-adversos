@@ -36,6 +36,7 @@ class HandleInertiaRequests extends Middleware
                     'name' => $request->user()->name,
                 ] : null,
                 'rol' => $request->user()?->getRoleNames()->first(),
+                'inicio' => ($request->user() ? route($request->user()->rutaDeInicio()) : null),
                 'roles' => $request->user()?->getRoleNames()->values() ?? [],
             ],
             'flash' => [
