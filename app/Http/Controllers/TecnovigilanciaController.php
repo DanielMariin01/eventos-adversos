@@ -98,8 +98,9 @@ class TecnovigilanciaController extends Controller
     {
         abort_if($evento->categoria?->nombre !== self::CATEGORIA, 403, 'Solo eventos de Tecnovigilancia.');
 
-        $tecno = $evento->tecnovigilancia;
-        abort_if(!$tecno, 422, 'El evento no tiene datos de tecnovigilancia registrados.');
+        // Si el evento llegó a Tecnovigilancia por cambio de categoría (no se reportó con el formulario de
+        // dispositivo médico), aún no tiene registro: se crea vacío y el análisis lo completa.
+        $tecno = Tecnovigilancia::firstOrCreate(['fk_evento' => $evento->id_eventoAdverso]);
 
         $datos = $request->validate([
             'causa_probable'           => 'required|array|min:1',
