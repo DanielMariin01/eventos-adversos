@@ -115,7 +115,7 @@ export default function MisEventos({ eventos, proximosVencer, vencidos, filtros 
             label: 'Reportante',
             key: 'reportante',
             render: (fila) => (
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3 items-center">
                     {/* Iconos apilados */}
                     <div className="flex flex-col ml-auto flex-shrink-0">
                         {fila.estado === 'cancelado' ? (

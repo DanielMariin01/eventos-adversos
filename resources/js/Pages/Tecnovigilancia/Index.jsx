@@ -143,7 +143,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
             label: 'Reportante',
             key: 'reportante',
             render: (fila) => (
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3 items-center">
                     <div className="text-xs space-y-0.5">
                         <p><span className="font-semibold">Doc:</span> {fila.reportante?.cedula ?? '—'}</p>
                         <p><span className="font-semibold">Nombre:</span> {fila.reportante?.nombres} {fila.reportante?.apellidos}</p>

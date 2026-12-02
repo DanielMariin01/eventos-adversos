@@ -107,7 +107,7 @@ export default function Cancelados({ eventos, filtros = {} }) {
             label: 'Paciente',
             key: 'paciente',
             render: (fila) => (
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3 items-center">
                     {/* Iconos apilados */}
                     <div className="flex flex-col ml-auto flex-shrink-0">
                         <button

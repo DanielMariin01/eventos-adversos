@@ -137,7 +137,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
             label: 'Reportante',
             key: 'reportante',
             render: (fila) => (
-                <div className="flex gap-3 items-start">
+                <div className="flex gap-3 items-center">
 
 
                     {/* Datos del reportante */}
