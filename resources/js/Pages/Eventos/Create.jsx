@@ -79,7 +79,6 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
         tec_area_funcionamiento_dm: '',
         tec_uso_mas_de_una_vez: '',
         tec_deteccion_evento: '',
-        tec_clasificacion: '',
         tec_desenlace: '',
     });
 
@@ -139,6 +138,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
         if (paso === 2) {
             if (!data.pac_nombres) nuevosErrores.pac_nombres = 'Los nombres son obligatorios';
             if (!data.pac_apellidos) nuevosErrores.pac_apellidos = 'Los apellidos son obligatorios';
+            if (data.pac_edad === '' || data.pac_edad === null) nuevosErrores.pac_edad = 'La edad es obligatoria';
         }
 
         if (Object.keys(nuevosErrores).length > 0) {
@@ -198,7 +198,6 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
             if (!data.tec_area_funcionamiento_dm) nuevosErrores.tec_area_funcionamiento_dm = 'El área de funcionamiento es obligatoria';
             if (!data.tec_uso_mas_de_una_vez) nuevosErrores.tec_uso_mas_de_una_vez = 'Este campo es obligatorio';
             if (!data.tec_deteccion_evento) nuevosErrores.tec_deteccion_evento = 'La detección del evento es obligatoria';
-            if (!data.tec_clasificacion) nuevosErrores.tec_clasificacion = 'La clasificación es obligatoria';
             if (!data.tec_desenlace) nuevosErrores.tec_desenlace = 'El desenlace es obligatorio';
         }
 

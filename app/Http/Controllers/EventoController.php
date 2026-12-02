@@ -195,7 +195,7 @@ class EventoController extends Controller
             'pac_apellidos'   => 'required|string|max:100',
             'pac_sexo'        => 'nullable|in:Masculino,Femenino',
             'pac_telefono'    => 'nullable|string|max:20',
-            'pac_edad'        => 'nullable|integer|min:0|max:120',
+            'pac_edad'        => 'required|integer|min:0|max:120',
             'pac_edad_unidad' => 'nullable|string|max:10',
             'pac_entidad'     => 'nullable|string|max:100',
             'fecha_evento'    => 'required|date',
@@ -226,7 +226,6 @@ class EventoController extends Controller
             'tec_area_funcionamiento_dm'  => "{$reglaTecno}|string|max:150",
             'tec_uso_mas_de_una_vez'      => "{$reglaTecno}|in:si,no",
             'tec_deteccion_evento'        => "{$reglaTecno}|in:Antes del uso del DM,Durante el uso del DM,Después del uso del DM",
-            'tec_clasificacion'           => "{$reglaTecno}|in:Evento adverso no serio,Evento adverso serio,Incidente adverso no serio,Incidente adverso serio",
             'tec_desenlace'               => [
                 $reglaTecno,
                 'string',
@@ -303,7 +302,6 @@ class EventoController extends Controller
                 'area_funcionamiento_dm'  => $request->tec_area_funcionamiento_dm,
                 'uso_mas_de_una_vez'      => $request->tec_uso_mas_de_una_vez === 'si',
                 'deteccion_evento'        => $request->tec_deteccion_evento,
-                'clasificacion'           => $request->tec_clasificacion,
                 'desenlace'               => $request->tec_desenlace,
             ]);
         }

@@ -59,7 +59,15 @@ const CAUSAS_PROBABLES = [
     'Desgaste',
 ];
 
-const clase = 'w-full rounded-lg border-2 border-primary-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary-500 scroll-teal';
+// Debe coincidir con CLASIFICACIONES en TecnovigilanciaController.php
+const CLASIFICACIONES = [
+    'Evento adverso no serio',
+    'Evento adverso serio',
+    'Incidente adverso no serio',
+    'Incidente adverso serio',
+];
+
+const clase ='w-full rounded-lg border-2 border-primary-300 px-3 py-2.5 text-sm focus:outline-none focus:border-primary-500 scroll-teal';
 
 function Campo({ label, error, children }) {
     return (
@@ -94,6 +102,7 @@ export default function ModalAnalisisTecnovigilancia({ evento, jefes = [], onClo
     const tecno = evento.tecnovigilancia ?? {};
 
     const { data, setData, post, processing, errors } = useForm({
+        clasificacion: tecno.clasificacion ?? '',
         causa_probable: tecno.causa_probable ?? [],
         acciones_correctivas: tecno.acciones_correctivas ?? '',
         reportado_fabricante: tecno.reportado_fabricante ?? null,
@@ -147,6 +156,7 @@ export default function ModalAnalisisTecnovigilancia({ evento, jefes = [], onClo
     const submit = () => {
         const faltantes = [];
 
+        if (!data.clasificacion) faltantes.push('Seleccione la clasificación');
         if (data.causa_probable.length === 0) faltantes.push('Seleccione al menos una causa probable');
         if (!data.acciones_correctivas.trim()) faltantes.push('Las acciones correctivas y preventivas son obligatorias');
         if (data.reportado_fabricante === null) faltantes.push('Indique si reportó al fabricante/importador/distribuidor');
@@ -220,6 +230,19 @@ export default function ModalAnalisisTecnovigilancia({ evento, jefes = [], onClo
 
                 {/* Contenido */}
                 <div className="flex-1 overflow-y-auto p-6 scroll-teal space-y-5">
+
+                    <Campo label="Clasificación" error={errors.clasificacion}>
+                        <select
+                            value={data.clasificacion}
+                            onChange={e => setData('clasificacion', e.target.value)}
+                            className={clase}
+                        >
+                            <option value="">Seleccione...</option>
+                            {CLASIFICACIONES.map(op => (
+                                <option key={op} value={op}>{op}</option>
+                            ))}
+                        </select>
+                    </Campo>
 
                     <Campo label="Causa probable del evento/incidente" error={errors.causa_probable}>
                         <select

@@ -24,12 +24,6 @@ function Campo({ label, error, children }) {
 const inputClase = "w-full rounded-lg border-2 border-primary-300 px-4 py-2.5 text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500";
 
 const OPCIONES_DETECCION = ['Antes del uso del DM', 'Durante el uso del DM', 'Después del uso del DM'];
-const OPCIONES_CLASIFICACION = [
-    'Evento adverso no serio',
-    'Evento adverso serio',
-    'Incidente adverso no serio',
-    'Incidente adverso serio',
-];
 const OPCIONES_DESENLACE = [
     'Muerte',
     'Enfermedad o daño que amenace la vida',
@@ -127,19 +121,6 @@ export default function PasoTecnovigilancia({ data, setData, errors }) {
                     >
                         <option value="">Seleccione...</option>
                         {OPCIONES_DETECCION.map(op => (
-                            <option key={op} value={op}>{op}</option>
-                        ))}
-                    </select>
-                </Campo>
-
-                <Campo label="Clasificación *" error={errors.tec_clasificacion}>
-                    <select
-                        value={data.tec_clasificacion}
-                        onChange={e => setData('tec_clasificacion', e.target.value)}
-                        className={inputClase}
-                    >
-                        <option value="">Seleccione...</option>
-                        {OPCIONES_CLASIFICACION.map(op => (
                             <option key={op} value={op}>{op}</option>
                         ))}
                     </select>

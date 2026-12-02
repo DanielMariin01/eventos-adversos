@@ -23,6 +23,14 @@ class TecnovigilanciaController extends Controller
 
     private const CATEGORIA = 'Tecnovigilancia';
 
+    // Debe coincidir con CLASIFICACIONES en ModalAnalisisTecnovigilancia.jsx
+    private const CLASIFICACIONES = [
+        'Evento adverso no serio',
+        'Evento adverso serio',
+        'Incidente adverso no serio',
+        'Incidente adverso serio',
+    ];
+
     // Catálogo de causas probables (debe coincidir con CAUSAS_PROBABLES en ModalAnalisisTecnovigilancia.jsx)
     private const CAUSAS_PROBABLES = [
         'Uso anormal',
@@ -104,6 +112,7 @@ class TecnovigilanciaController extends Controller
         $tecno = Tecnovigilancia::firstOrCreate(['fk_evento' => $evento->id_eventoAdverso]);
 
         $datos = $request->validate([
+            'clasificacion'            => ['required', Rule::in(self::CLASIFICACIONES)],
             'causa_probable'           => 'required|array|min:1',
             'causa_probable.*'         => ['string', Rule::in(self::CAUSAS_PROBABLES)],
             'acciones_correctivas'     => 'required|string',

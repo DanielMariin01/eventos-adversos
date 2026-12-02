@@ -161,7 +161,7 @@ export default function PasoPaciente({ data, setData, errors }) {
                 />
             </Campo>
 
-            <Campo label="Edad" error={errors.pac_edad}>
+            <Campo label="Edad *"error={errors.pac_edad}>
                 <div className="flex gap-2">
                     <input
                         type="number"
