@@ -4,7 +4,8 @@ import { Head, router } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Tabla from '@/Components/Tabla';
 import Swal from 'sweetalert2';
-import { Search, PlusCircle, Eye, FileText, ClipboardList, Filter, CheckCircle, MapPin, RefreshCw } from 'lucide-react';
+import { Search, PlusCircle, Eye, FileText, ClipboardList, Filter, CheckCircle, MapPin, RefreshCw, XCircle } from 'lucide-react';
+import ModalCancelarEvento from '@/Components/Eventos/ModalCancelarEvento';
 import ModalCrearMejora from '@/Components/Mejoras/ModalCrearMejora';
 import ModalVerAnalisis from '@/Components/Mejoras/ModalVerAnalisis';
 import ModalVerPlan from '@/Components/Mejoras/ModalVerPlan';
@@ -54,6 +55,7 @@ export default function Index({ eventos, jefes, areas = [], categorias, filtros 
     const [modalEditarAnalisis, setModalEditarAnalisis] = useState(false);
     const [modalArea, setModalArea] = useState(false);
     const [modalTipo, setModalTipo] = useState(false);
+    const [modalCancelar, setModalCancelar] = useState(false);
 
     // ── Búsqueda en servidor (para que funcione a través de todas las páginas) ──
     const esPrimerRender = useRef(true);
@@ -379,6 +381,15 @@ export default function Index({ eventos, jefes, areas = [], categorias, filtros 
                     </button>
 
                     <button
+                        onClick={() => setModalCancelar(true)}
+                        disabled={!eventoSeleccionado}
+                        title="Cancelar evento"
+                        className="w-9 h-9 bg-red-500 hover:bg-red-600 text-white flex items-center justify-center transition disabled:opacity-40 disabled:cursor-not-allowed"
+                    >
+                        <XCircle className="w-4 h-4" />
+                    </button>
+
+                    <button
                         onClick={exportarExcel}
                         title="Exportar Excel"
                         className="w-9 h-9 rounded-r-xs bg-green-600 hover:bg-green-700 text-white flex items-center justify-center transition"
@@ -530,6 +541,14 @@ export default function Index({ eventos, jefes, areas = [], categorias, filtros 
                         onClose={() => setModalEditarAnalisis(false)}
                     />
                 )
+            )}
+
+            {modalCancelar && (
+                <ModalCancelarEvento
+                    evento={eventoSeleccionado}
+                    jefes={jefes}
+                    onClose={() => setModalCancelar(false)}
+                />
             )}
 
             {modalArea && (

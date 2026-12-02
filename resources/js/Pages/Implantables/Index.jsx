@@ -4,7 +4,8 @@ import { Head, router } from '@inertiajs/react';
 import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import Tabla from '@/Components/Tabla';
 import Swal from 'sweetalert2';
-import { Search, RefreshCw, MapPin } from 'lucide-react';
+import { Search, RefreshCw, MapPin, XCircle } from 'lucide-react';
+import ModalCancelarEvento from '@/Components/Eventos/ModalCancelarEvento';
 import ModalCambiarTipo from '@/Components/Eventos/ModalCambiarTipo';
 import ModalCambiarArea from '@/Components/Eventos/ModalCambiarArea';
 import { HiOutlineSpeakerphone, HiOutlineStop, HiOutlineEye } from 'react-icons/hi';
@@ -43,6 +44,7 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
     const [eventoSeleccionado, setEventoSeleccionado] = useState(null);
     const [modalTipo, setModalTipo] = useState(false);
     const [modalArea, setModalArea] = useState(false);
+    const [modalCancelar, setModalCancelar] = useState(false);
     const [cargando, setCargando] = useState(false);
     const [busquedaEvento, setBusquedaEvento] = useState(filtros.evento ?? '');
     const [busquedaReportante, setBusquedaReportante] = useState(filtros.reportante ?? '');
@@ -236,6 +238,10 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
                         title="Cambiar tipo de evento" className={`${claseBoton} bg-secondary-600 hover:bg-secondary-700`}>
                         <RefreshCw className="w-4 h-4" />
                     </button>
+                    <button onClick={conSeleccion(() => setModalCancelar(true))} disabled={!eventoSeleccionado}
+                        title="Cancelar evento" className={`${claseBoton} bg-red-500 hover:bg-red-600`}>
+                        <XCircle className="w-4 h-4" />
+                    </button>
                     <button onClick={exportarExcel}
                         title="Exportar a Excel" className={`${claseBoton} bg-green-600 hover:bg-green-700`}>
                         <FaFileExcel className="w-4 h-4" />
@@ -298,6 +304,9 @@ export default function Index({ eventos, categorias, jefes, areas, filtros = {} 
             )}
             {modalArea && (
                 <ModalCambiarArea evento={eventoSeleccionado} areas={areas} onClose={() => setModalArea(false)} />
+            )}
+            {modalCancelar && (
+                <ModalCancelarEvento evento={eventoSeleccionado} jefes={jefes} onClose={() => setModalCancelar(false)} />
             )}
 
             {/* Loading overlay */}
