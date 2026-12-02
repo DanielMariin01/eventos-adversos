@@ -721,6 +721,7 @@ class EventoController extends Controller
 
     public function reabrir(EventoAdverso $evento)
     {
+        $this->autorizarEvento($evento);
         $evento->update(['estado' => 'en_proceso']);
 
         Revision::create([

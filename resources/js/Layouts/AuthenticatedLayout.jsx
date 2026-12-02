@@ -91,7 +91,7 @@ export default function AuthenticatedLayout({ header, children, sinMenu = false 
             title: 'Eventos Cancelados',
             url: route('eventos.cancelados'),
             icon: XCircle,
-            roles: ['administrador', 'calidad', 'tecnovigilancia'],
+            roles: ['administrador', 'calidad', 'tecnovigilancia', 'farmacovigilancia'],
         },
     ];
 
