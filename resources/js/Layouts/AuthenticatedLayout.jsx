@@ -3,7 +3,7 @@ import Dropdown from '@/Components/Dropdown';
 import ResponsiveNavLink from '@/Components/ResponsiveNavLink';
 import { Link, usePage } from '@inertiajs/react';
 import { useState } from 'react';
-import { LayoutDashboard, Users, FileText, Menu, X, LogOut, ClipboardCheck, MapPin, ClipboardList, XCircle, Cpu, Pill, Tags, History, Package, Building2 } from 'lucide-react';
+import { LayoutDashboard, Users, FileText, Menu, X, LogOut, ClipboardCheck, MapPin, ClipboardList, XCircle, Cpu, Pill, Tags, History, Package, Building2, FilePlus, ArrowLeft } from 'lucide-react';
 import ChatBot from '@/Components/ChatBot';
 
 export default function AuthenticatedLayout({ header, children, sinMenu = false }) {
@@ -12,6 +12,8 @@ export default function AuthenticatedLayout({ header, children, sinMenu = false 
     const inicio = usePage().props.auth.inicio ?? '/';
     const rutaActual = usePage().url.split('?')[0];
     const esActivo = (url) => { try { return new URL(url).pathname === rutaActual; } catch { return false; } };
+    const enFormulario = esActivo(route('eventos.create'));
+    const inicioEsFormulario = esActivo(inicio) || inicio === route('eventos.create');
     const [sidebarAbierto, setSidebarAbierto] = useState(false);
 
     const menus = [
@@ -176,7 +178,25 @@ export default function AuthenticatedLayout({ header, children, sinMenu = false 
                             </Link>
                         </div>
 
-                        <div className="flex items-center">
+                        <div className="flex items-center gap-4">
+                            {/* Acceso rápido al reporte (cualquier rol puede reportar) y regreso al panel */}
+                            {!enFormulario ? (
+                                <Link
+                                    href={route('eventos.create')}
+                                    className="flex items-center gap-1.5 text-sm font-semibold text-secondary-600 hover:text-secondary-700 transition"
+                                >
+                                    <FilePlus className="w-4 h-4" />
+                                    <span className="hidden sm:inline">¿Quieres reportar un evento?</span>
+                                </Link>
+                            ) : !inicioEsFormulario && (
+                                <Link
+                                    href={inicio}
+                                    className="flex items-center gap-1.5 text-sm font-semibold text-secondary-600 hover:text-secondary-700 transition"
+                                >
+                                    <ArrowLeft className="w-4 h-4" />
+                                    <span className="hidden sm:inline">Volver a mi panel</span>
+                                </Link>
+                            )}
                             <Dropdown>
                                 <Dropdown.Trigger>
                                     <button className="flex items-center gap-2 text-sm font-medium text-gray-600 hover:text-gray-900">
