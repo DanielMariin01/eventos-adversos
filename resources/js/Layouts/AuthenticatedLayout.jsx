@@ -49,7 +49,7 @@ export default function AuthenticatedLayout({ header, children, sinMenu = false 
             title: 'Eventos Adversos',
             url: route('eventos.index'),
             icon: FileText,
-            roles: ['administrador', 'calidad', 'tecnovigilancia', 'farmacovigilancia'],
+            roles: ['administrador', 'calidad'],
         },
         {
             title: 'Tecnovigilancia',
