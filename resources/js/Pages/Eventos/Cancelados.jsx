@@ -109,7 +109,7 @@ export default function Cancelados({ eventos, filtros = {} }) {
             render: (fila) => (
                 <div className="flex gap-3 items-start">
                     {/* Iconos apilados */}
-                    <div className="flex flex-col">
+                    <div className="flex flex-col ml-auto flex-shrink-0">
                         <button
                             onClick={(e) => {
                                 e.stopPropagation();
@@ -144,7 +144,7 @@ export default function Cancelados({ eventos, filtros = {} }) {
             label: 'Estado',
             key: 'estado',
             render: (fila) => (
-                <span className={`px-2 py-1.5 rounded-md text-xs font-bold uppercase ${BADGE_ESTADO[fila.estado] ?? 'bg-gray-100 text-gray-600'}`}>
+                <span className={`inline-block whitespace-nowrap px-2 py-1.5 rounded-md text-xs font-bold uppercase ${BADGE_ESTADO[fila.estado] ?? 'bg-gray-100 text-gray-600'}`}>
                     {LABEL_ESTADO[fila.estado] ?? fila.estado}
                 </span>
             ),
