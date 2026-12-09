@@ -23,7 +23,7 @@ export default function Login({ status, canResetPassword }) {
 
     return (
         <AuthBackground>
-            <Head title="Log in" />
+            <Head title="Iniciar sesión" />
 
             <div className="w-full bg-white rounded-lg shadow sm:max-w-md">
                 <div className="p-6 space-y-4 md:space-y-6 sm:p-8">

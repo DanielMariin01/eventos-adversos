@@ -6,7 +6,7 @@ import { resolvePageComponent } from 'laravel-vite-plugin/inertia-helpers';
 import { createRoot } from 'react-dom/client';
 import Swal from 'sweetalert2';
 
-const appName = import.meta.env.VITE_APP_NAME || 'Laravel';
+const appName = 'Savia';
 
 // ── Sesión/token expirado (419) ──
 // Cuando el token CSRF o la sesión expiran, el servidor responde con la página
