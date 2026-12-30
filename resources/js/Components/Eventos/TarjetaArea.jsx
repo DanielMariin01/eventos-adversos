@@ -8,6 +8,7 @@
  * - onClick: función al seleccionar
  */
 
+import { useState } from 'react';
 import {
     Stethoscope,
     Users,
@@ -43,26 +44,33 @@ const ICONOS_AREA = {
 
 export default function TarjetaArea({ area, seleccionada, onClick }) {
     const Icono = ICONOS_AREA[area.nombre] ?? Building2;
+    const [imagenCargada, setImagenCargada] = useState(false);
 
     return (
         <button
             type="button"
             onClick={onClick}
-            className="relative w-full border-2 border-violet-500 flex flex-col items-center rounded-[20px] bg-white overflow-hidden shadow-md transition duration-200 hover:shadow-xl focus:outline-none"
+            className="relative w-full border-2 border-primary-500 flex flex-col items-center rounded-[20px] bg-white overflow-hidden shadow-md transition duration-200 hover:shadow-xl focus:outline-none"
             style={{ height: '280px' }}
         >
             {/* Imagen de fondo superior */}
             <div className="w-full h-28 flex-shrink-0 overflow-hidden rounded-t-[20px]">
+                {/* ── Skeleton mientras carga la imagen ── */}
+                {!imagenCargada && (
+                    <div className="w-full h-full animate-pulse bg-primary-100" />
+                )}
                 <img
                     src="/imagenes/fondo2.png"
                     alt="fondo"
-                    className="w-full h-full object-cover"
+                    onLoad={() => setImagenCargada(true)}
+                    onError={() => setImagenCargada(true)}
+                    className={`w-full h-full object-cover ${imagenCargada ? '' : 'hidden'}`}
                 />
             </div>
 
             {/* Avatar — centrado sobre la línea imagen/contenido */}
             <div className="absolute top-[76px] w-[80px] h-[80px] bg-white rounded-full flex justify-center items-center shadow-md border-4 border-white">
-                <div className={`w-16 h-16 rounded-full flex items-center justify-center ${seleccionada ? 'bg-secondary-500' : 'bg-secondary-500'}`}>
+                <div className={`w-16 h-16 rounded-full flex items-center justify-center bg-primary-500`}>
                     <Icono className="w-8 h-8 text-white" />
                 </div>
             </div>
