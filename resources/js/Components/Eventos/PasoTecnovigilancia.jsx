@@ -13,7 +13,7 @@ function Campo({ label, error, children }) {
     return (
         <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-                {label}
+                <EtiquetaCampo texto={label} />
             </label>
             {children}
             {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
@@ -34,23 +34,17 @@ const OPCIONES_DESENLACE = [
     'Otro',
 ];
 
+import { Wrench } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+import SeccionPaso from '@/Components/Eventos/SeccionPaso';
+import EtiquetaCampo from '@/Components/Eventos/EtiquetaCampo';
+
 export default function PasoTecnovigilancia({ data, setData, errors }) {
     return (
         <div className="space-y-6">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Tecnovigilancia</h3>
-            </div>
+            <CabeceraPaso titulo="Tecnovigilancia" Icono={Wrench} />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <Campo label="Fecha del evento/incidente adverso *" error={errors.fecha_evento}>
-                    <input
-                        type="date"
-                        value={data.fecha_evento}
-                        onChange={e => setData('fecha_evento', e.target.value)}
-                        className={inputClase}
-                    />
-                </Campo>
-
+            <SeccionPaso titulo="Dispositivo médico">
                 <Campo label="Nombre del dispositivo médico *" error={errors.tec_nombre_dispositivo}>
                     <input
                         type="text"
@@ -113,6 +107,17 @@ export default function PasoTecnovigilancia({ data, setData, errors }) {
                     </select>
                 </Campo>
 
+            </SeccionPaso>
+            <SeccionPaso titulo="Evento o incidente adverso">
+                <Campo label="Fecha del evento/incidente adverso *" error={errors.fecha_evento}>
+                    <input
+                        type="date"
+                        value={data.fecha_evento}
+                        onChange={e => setData('fecha_evento', e.target.value)}
+                        className={inputClase}
+                    />
+                </Campo>
+
                 <Campo label="Detección del evento/incidente adverso *" error={errors.tec_deteccion_evento}>
                     <select
                         value={data.tec_deteccion_evento}
@@ -138,27 +143,29 @@ export default function PasoTecnovigilancia({ data, setData, errors }) {
                         ))}
                     </select>
                 </Campo>
-            </div>
+            </SeccionPaso>
 
-            <Campo label="Diagnóstico inicial del paciente *" error={errors.tec_diagnostico_inicial}>
-                <textarea
-                    value={data.tec_diagnostico_inicial}
-                    onChange={e => setData('tec_diagnostico_inicial', e.target.value)}
-                    placeholder="Describa el diagnóstico inicial..."
-                    rows={3}
-                    className={inputClase}
-                />
-            </Campo>
+            <SeccionPaso titulo="Diagnóstico y descripción" columnas={false}>
+                <Campo label="Diagnóstico inicial del paciente *" error={errors.tec_diagnostico_inicial}>
+                    <textarea
+                        value={data.tec_diagnostico_inicial}
+                        onChange={e => setData('tec_diagnostico_inicial', e.target.value)}
+                        placeholder="Describa el diagnóstico inicial..."
+                        rows={3}
+                        className={inputClase}
+                    />
+                </Campo>
 
-            <Campo label="Descripción del evento *" error={errors.descripcion}>
-                <textarea
-                    value={data.descripcion}
-                    onChange={e => setData('descripcion', e.target.value)}
-                    placeholder="Describa detalladamente lo que ocurrió..."
-                    rows={3}
-                    className={inputClase}
-                />
-            </Campo>
+                <Campo label="Descripción del evento *" error={errors.descripcion}>
+                    <textarea
+                        value={data.descripcion}
+                        onChange={e => setData('descripcion', e.target.value)}
+                        placeholder="Describa detalladamente lo que ocurrió..."
+                        rows={3}
+                        className={inputClase}
+                    />
+                </Campo>
+            </SeccionPaso>
         </div>
     );
 }

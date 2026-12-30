@@ -21,6 +21,7 @@ export default {
             },
             boxShadow: {
                 card: '0 4px 24px rgba(91,107,177,0.12)',
+                navbar: '0 3px 8px -3px rgba(91,107,177,0.22)',
             },
             borderRadius: {
                 card: '16px',

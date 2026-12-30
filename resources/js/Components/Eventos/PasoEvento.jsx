@@ -8,13 +8,17 @@
  * - errors: errores de validación
  */
 import { useState, useRef } from 'react';
-import { Mic, MicOff } from 'lucide-react';
+import { Mic, MicOff, ClipboardList } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+import SeccionPaso from '@/Components/Eventos/SeccionPaso';
+import EtiquetaCampo from '@/Components/Eventos/EtiquetaCampo';
+
 
 function Campo({ label, error, children }) {
     return (
         <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-                {label}
+                <EtiquetaCampo texto={label} />
             </label>
             {children}
             {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
@@ -60,10 +64,8 @@ export default function PasoEvento({ data, setData, errors }) {
 
     return (
         <div className="space-y-6">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Información del evento adverso</h3>
-            </div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <CabeceraPaso titulo="Información del evento adverso" Icono={ClipboardList} />
+            <SeccionPaso titulo="Fecha del evento">
                 <Campo label="Fecha del Evento *" error={errors.fecha_evento}>
                     <input
                         type="date"
@@ -73,36 +75,38 @@ export default function PasoEvento({ data, setData, errors }) {
                     />
                 </Campo>
 
-            </div>
+            </SeccionPaso>
 
-            <Campo label="Descripción del evento *" error={errors.descripcion}>
-                <div className={`flex items-end gap-2 bg-white border-2 rounded-2xl px-4 py-2 shadow-sm transition ${grabando ? 'border-red-400 ring-1 ring-red-400' : 'border-primary-300 focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500'
-                    }`}>
-                    <textarea
-                        value={data.descripcion}
-                        onChange={e => setData('descripcion', e.target.value)}
-                        placeholder="Describa detalladamente lo que ocurrió..."
-                        rows={3}
-                        className="flex-1 resize-none text-sm text-gray-800 placeholder-gray-400 focus:outline-none scroll-teal bg-transparent py-1"
-                    />
-                    <button
-                        type="button"
-                        onClick={toggleGrabacion}
-                        className={`flex-shrink-0 mb-1 p-2 rounded-full transition ${grabando
-                                ? 'bg-red-500 text-white animate-pulse'
-                                : 'bg-primary-500 text-white hover:bg-primary-600'
-                            }`}
-                    >
-                        {grabando ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
-                    </button>
-                </div>
-                {grabando && (
-                    <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
-                        <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse inline-block" />
-                        Grabando... habla ahora
-                    </p>
-                )}
-            </Campo>
+            <SeccionPaso titulo="Descripción" columnas={false}>
+                <Campo label="Descripción del evento *" error={errors.descripcion}>
+                    <div className={`flex items-end gap-2 bg-white border-2 rounded-2xl px-4 py-2 shadow-sm transition ${grabando ? 'border-red-400 ring-1 ring-red-400' : 'border-primary-300 focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500'
+                        }`}>
+                        <textarea
+                            value={data.descripcion}
+                            onChange={e => setData('descripcion', e.target.value)}
+                            placeholder="Describa detalladamente lo que ocurrió..."
+                            rows={3}
+                            className="flex-1 resize-none text-sm text-gray-800 placeholder-gray-400 focus:outline-none scroll-teal bg-transparent py-1"
+                        />
+                        <button
+                            type="button"
+                            onClick={toggleGrabacion}
+                            className={`flex-shrink-0 mb-1 p-2 rounded-full transition ${grabando
+                                    ? 'bg-red-500 text-white animate-pulse'
+                                    : 'bg-primary-500 text-white hover:bg-primary-600'
+                                }`}
+                        >
+                            {grabando ? <MicOff className="w-5 h-5" /> : <Mic className="w-5 h-5" />}
+                        </button>
+                    </div>
+                    {grabando && (
+                        <p className="text-red-500 text-xs mt-1 flex items-center gap-1">
+                            <span className="w-2 h-2 bg-red-500 rounded-full animate-pulse inline-block" />
+                            Grabando... habla ahora
+                        </p>
+                    )}
+                </Campo>
+            </SeccionPaso>
 
         </div>
     );

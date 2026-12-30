@@ -30,14 +30,14 @@ export default function PasoIndicador({ pasoActual, labelPaso3 }) {
                         <div className="flex flex-col items-center gap-1">
                             <div className={`
             w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition
-            ${activo ? 'bg-secondary-500 text-white shadow-md' : ''}
+            ${activo ? 'bg-primary-500 text-white shadow-md ring-4 ring-primary-200' : ''}
             ${completado ? 'bg-primary-500 text-white' : ''}
             ${!activo && !completado ? 'bg-gray-100 text-gray-400' : ''}
         `}>
                                 {completado ? <Check className="w-5 h-5" /> : numero}
                             </div>
                             <span className={`text-xs font-medium hidden sm:block
-            ${activo ? 'text-secondary-500' : ''}
+            ${activo ? 'text-primary-500 font-semibold' : ''}
             ${completado ? 'text-primary-500' : ''}
             ${!activo && !completado ? 'text-gray-400' : ''}
         `}>
