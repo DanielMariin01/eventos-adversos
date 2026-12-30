@@ -88,8 +88,8 @@ export default function TarjetaArea({ area, seleccionada, onClick }) {
                     <span className={`
                         px-3 py-1 text-xs font-bold uppercase border-2 rounded transition duration-200
                         ${seleccionada
-                            ? 'bg-primary-500 border-primary-500 text-white'
-                            : 'bg-secondary-500 border-secondary-500 text-white hover:bg-secondary-600'}
+                            ? 'bg-primary-700 border-primary-700 text-white'
+                            : 'bg-primary-500 border-primary-500 text-white hover:bg-primary-600'}
                     `}>
                         {seleccionada ? '✓ Seleccionada' : 'Seleccionar'}
                     </span>

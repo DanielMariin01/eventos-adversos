@@ -302,7 +302,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
 
                         {/* Buscador */}
                         <div className="mb-6 flex items-center border-2 border-primary-300 rounded-lg overflow-hidden focus-within:border-primary-500 focus-within:ring-1 focus-within:ring-primary-500">
-                            <div className="bg-secondary-500 px-3 self-stretch flex items-center justify-center border-r border-secondary-500">
+                            <div className="bg-primary-500 px-3 self-stretch flex items-center justify-center border-r border-primary-500">
                                 <Search className="w-5 h-5 text-white" />
                             </div>
                             <input
