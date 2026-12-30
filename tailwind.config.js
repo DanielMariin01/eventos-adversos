@@ -35,6 +35,10 @@ export default {
                     '50%': { width: '0%' },
                     '100%': { width: '0%' },
                 },
+                shimmer: {
+                    '0%': { transform: 'translateX(-100%)' },
+                    '100%': { transform: 'translateX(100%)' },
+                },
                 heartRateOut: {
                     '0%': { right: '-120%' },
                     '30%': { right: '-120%' },
@@ -44,6 +48,7 @@ export default {
             animation: {
                 'heartRateIn': 'heartRateIn 1s linear infinite',
                 'heartRateOut': 'heartRateOut 1s linear infinite',
+                'shimmer': 'shimmer 1.5s ease-in-out infinite',
             },
         },
     },

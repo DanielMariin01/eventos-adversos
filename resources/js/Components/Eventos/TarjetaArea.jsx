@@ -57,7 +57,9 @@ export default function TarjetaArea({ area, seleccionada, onClick }) {
             <div className="w-full h-28 flex-shrink-0 overflow-hidden rounded-t-[20px]">
                 {/* ── Skeleton mientras carga la imagen ── */}
                 {!imagenCargada && (
-                    <div className="w-full h-full animate-pulse bg-primary-100" />
+                    <div className="relative w-full h-full overflow-hidden bg-primary-100">
+                        <div className="absolute inset-0 animate-shimmer bg-gradient-to-r from-transparent via-white/70 to-transparent" />
+                    </div>
                 )}
                 <img
                     src="/imagenes/fondo2.png"
