@@ -5,6 +5,7 @@
  */
 
 import { useState } from 'react';
+import { User } from 'lucide-react';
 
 const CARGOS = [
     'Médico',
@@ -80,8 +81,11 @@ export default function PasoReportante({ data, setData, errors }) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Datos de identificación del reportante</h3>
+            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-card px-5 py-5 flex items-center justify-between gap-4">
+                <h3 className="text-white font-bold text-base uppercase leading-tight">Datos de identificación del reportante</h3>
+                <div className="flex-shrink-0 w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
+                    <User className="w-6 h-6 text-white" />
+                </div>
             </div>
             <Campo label="Cédula *" error={errors.rep_cedula}>
                 <div className="relative">

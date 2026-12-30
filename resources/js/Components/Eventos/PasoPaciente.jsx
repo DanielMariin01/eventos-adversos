@@ -7,7 +7,6 @@
 import { COLORS } from '@/theme';
 import { useState } from 'react';
 import Select from 'react-select';
-import { User } from 'lucide-react';
 
 const ENTIDADES = [
 
@@ -90,11 +89,8 @@ export default function PasoPaciente({ data, setData, errors }) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-card px-6 py-8 flex items-center justify-between gap-4">
-                <h3 className="text-white font-bold text-lg sm:text-xl uppercase leading-tight">Datos de identificación del paciente</h3>
-                <div className="flex-shrink-0 w-14 h-14 rounded-full bg-white/20 flex items-center justify-center">
-                    <User className="w-8 h-8 text-white" />
-                </div>
+            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
+                <h3 className="text-white font-semibold text-xs uppercase">Datos de identificación del paciente</h3>
             </div>
 
             <Campo label="Cédula" error={errors.pac_cedula}>
