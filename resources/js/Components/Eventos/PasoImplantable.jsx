@@ -26,13 +26,14 @@ const inputClase = "w-full rounded-lg border-2 border-primary-300 px-4 py-2.5 te
 
 import { HeartPulse } from 'lucide-react';
 import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+import SeccionPaso from '@/Components/Eventos/SeccionPaso';
 
 export default function PasoImplantable({ data, setData, errors }) {
     return (
         <div className="space-y-6">
             <CabeceraPaso titulo="Registro y control de implantables" Icono={HeartPulse} />
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <SeccionPaso titulo="Procedimiento quirúrgico">
                 <Campo label="Fecha de cirugía *" error={errors.fecha_evento}>
                     <input
                         type="date"
@@ -72,6 +73,8 @@ export default function PasoImplantable({ data, setData, errors }) {
                     />
                 </Campo>
 
+            </SeccionPaso>
+            <SeccionPaso titulo="Material implantable">
                 <div className="col-span-1 sm:col-span-2">
                     <Campo label="Descripción material implantable *" error={errors.imp_descripcion_material}>
                         <textarea
@@ -132,17 +135,19 @@ export default function PasoImplantable({ data, setData, errors }) {
                         className={inputClase}
                     />
                 </Campo>
-            </div>
+            </SeccionPaso>
 
-            <Campo label="Observaciones *" error={errors.descripcion}>
-                <textarea
-                    value={data.descripcion}
-                    onChange={e => setData('descripcion', e.target.value)}
-                    placeholder="Observaciones..."
-                    rows={3}
-                    className={inputClase}
-                />
-            </Campo>
+            <SeccionPaso titulo="Observaciones" columnas={false}>
+                <Campo label="Observaciones *" error={errors.descripcion}>
+                    <textarea
+                        value={data.descripcion}
+                        onChange={e => setData('descripcion', e.target.value)}
+                        placeholder="Observaciones..."
+                        rows={3}
+                        className={inputClase}
+                    />
+                </Campo>
+            </SeccionPaso>
         </div>
     );
 }
