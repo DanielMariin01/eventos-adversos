@@ -6,6 +6,7 @@
 
 import { useState } from 'react';
 import { User } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
 
 const CARGOS = [
     'Médico',
@@ -81,11 +82,7 @@ export default function PasoReportante({ data, setData, errors }) {
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            {/* Cabecera a ras del borde superior y lateral de la tarjeta (compensa el p-8 del contenedor) */}
-            <div className="col-span-1 md:col-span-2 -mx-8 -mt-8 bg-primary-500 rounded-t-card px-8 py-4 flex items-center justify-between gap-4">
-                <h3 className="text-white font-bold text-base uppercase leading-tight">Datos de identificación del reportante</h3>
-                <User className="flex-shrink-0 w-12 h-12 text-white fill-white" strokeWidth={1} />
-            </div>
+            <CabeceraPaso titulo="Datos de identificación del reportante" Icono={User} />
             <Campo label="Cédula *" error={errors.rep_cedula}>
                 <div className="relative">
                     <input

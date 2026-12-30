@@ -242,7 +242,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
     };
 
     return (
-        <AuthenticatedLayout sinMenu header={<h2 className="text-xl font-semibold text-white uppercase">Reporte de Evento Adverso</h2>}>
+        <AuthenticatedLayout sinMenu header={etapa === 'formulario' ? undefined : <h2 className="text-xl font-semibold text-white uppercase">Reporte de Evento Adverso</h2>}>
             <Head title="Reportar Evento Adverso" />
             {/* Loading overlay */}
             {processing && (

@@ -34,12 +34,13 @@ const OPCIONES_DESENLACE = [
     'Otro',
 ];
 
+import { Wrench } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+
 export default function PasoTecnovigilancia({ data, setData, errors }) {
     return (
         <div className="space-y-6">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Tecnovigilancia</h3>
-            </div>
+            <CabeceraPaso titulo="Tecnovigilancia" Icono={Wrench} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Campo label="Fecha del evento/incidente adverso *" error={errors.fecha_evento}>

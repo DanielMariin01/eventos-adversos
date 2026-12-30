@@ -8,7 +8,9 @@
  * - errors: errores de validación
  */
 import { useState, useRef } from 'react';
-import { Mic, MicOff } from 'lucide-react';
+import { Mic, MicOff, ClipboardList } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+
 
 function Campo({ label, error, children }) {
     return (
@@ -60,9 +62,7 @@ export default function PasoEvento({ data, setData, errors }) {
 
     return (
         <div className="space-y-6">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Información del evento adverso</h3>
-            </div>
+            <CabeceraPaso titulo="Información del evento adverso" Icono={ClipboardList} />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Campo label="Fecha del Evento *" error={errors.fecha_evento}>
                     <input

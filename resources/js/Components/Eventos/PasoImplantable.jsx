@@ -24,12 +24,13 @@ function Campo({ label, error, children }) {
 
 const inputClase = "w-full rounded-lg border-2 border-primary-300 px-4 py-2.5 text-sm focus:outline-none focus:border-primary-500 focus:ring-1 focus:ring-primary-500";
 
+import { HeartPulse } from 'lucide-react';
+import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
+
 export default function PasoImplantable({ data, setData, errors }) {
     return (
         <div className="space-y-6">
-            <div className="col-span-1 md:col-span-2 bg-primary-500 rounded-lg px-4 py-3">
-                <h3 className="text-white font-semibold text-xs uppercase">Registro y control de implantables</h3>
-            </div>
+            <CabeceraPaso titulo="Registro y control de implantables" Icono={HeartPulse} />
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <Campo label="Fecha de cirugía *" error={errors.fecha_evento}>
