@@ -163,7 +163,7 @@ export default function AuthenticatedLayout({ header, children, sinMenu = false 
             <div className={sinMenu ? "" : "pl-16"}>
 
             {/* Navbar */}
-            <nav className="bg-white border-b border-gray-100 shadow-sm sticky top-0 z-20">
+            <nav className="bg-white border-b border-gray-100 shadow-navbar sticky top-0 z-20">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                     <div className="flex h-20 items-center justify-between">
                         <div className="flex items-center gap-4">
