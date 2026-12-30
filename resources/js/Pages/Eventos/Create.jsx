@@ -339,6 +339,7 @@ export default function Create({ categorias, areas: areasProp = null, fk_categor
                     <div>
                         <PasoIndicador pasoActual={paso} labelPaso3={esImplantable ? 'Implantable' : esTecnovigilancia ? 'Tecnovigilancia' : esFarmacovigilancia ? 'Farmacovigilancia' : 'Evento'} />
 
+                        <p className="mb-2 text-xs text-gray-500 text-right">Los campos marcados con <span className="text-red-500 font-bold">*</span> son obligatorios</p>
                         <div className="bg-white rounded-card border border-gray-200 shadow-card p-8 mb-6">
                             {paso === 1 && <PasoReportante data={data} setData={setData} errors={{ ...errors, ...erroresPaso }} />}
                             {paso === 2 && <PasoPaciente data={data} setData={setData} errors={{ ...errors, ...erroresPaso }} />}

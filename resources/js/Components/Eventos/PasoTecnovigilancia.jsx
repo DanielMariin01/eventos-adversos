@@ -13,7 +13,7 @@ function Campo({ label, error, children }) {
     return (
         <div>
             <label className="block text-sm font-medium text-gray-700 mb-1">
-                {label}
+                <EtiquetaCampo texto={label} />
             </label>
             {children}
             {error && <p className="text-red-500 text-xs mt-1">{error}</p>}
@@ -37,6 +37,7 @@ const OPCIONES_DESENLACE = [
 import { Wrench } from 'lucide-react';
 import CabeceraPaso from '@/Components/Eventos/CabeceraPaso';
 import SeccionPaso from '@/Components/Eventos/SeccionPaso';
+import EtiquetaCampo from '@/Components/Eventos/EtiquetaCampo';
 
 export default function PasoTecnovigilancia({ data, setData, errors }) {
     return (
